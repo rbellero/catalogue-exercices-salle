@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogue Salle — 51 Exercices de Musculation (images_salle)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1120;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --fav: #fbbf24;
+      --base-font: 16px;
+    }
+
+    body.large-text {
+      --base-font: 19px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: var(--base-font);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input[type="search"],
+    select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="search"] {
+      min-width: 220px;
+      flex: 1 1 240px;
+    }
+
+    input[type="search"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #e0f2fe;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    .stats {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .theme-section {
+      margin-bottom: 32px;
+    }
+
+    .theme-title {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      font-size: 1.2rem;
+      color: var(--accent);
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .card {
+        grid-template-columns: 1fr;
+      }
+      .card-right img {
+        max-height: 300px;
+      }
+    }
+
+    .card-left h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ex-tag {
+      margin-left: auto;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .fav-btn {
+      padding: 2px 7px;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: transparent;
+      border-color: transparent;
+      color: var(--fav);
+    }
+
+    .fav-btn:hover {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    .card-left p {
+      margin: 0 0 6px;
+      color: #e2e8f0;
+      font-size: 0.93rem;
+    }
+
+    .card-left .ex-safety {
+      color: var(--muted);
+      font-size: 0.89rem;
+      margin-bottom: 8px;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .card-links a,
+    .card-links button.link-btn {
+      color: var(--accent);
+      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .card-links a:hover,
+    .card-links button.link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .card-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .card-right img {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      display: block;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    details.planches-box {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    details.planches-box summary {
+      cursor: pointer;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .planches-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .planche-card {
+      margin: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .planche-card img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .planche-card figcaption {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="top-row">
+        <div>
+          <h1>Catalogue Salle — 51 Exercices</h1>
+          <p class="subtitle">Images locales dans <code>images_salle/</code> · Repli automatique GIF → JPG → SVG</p>
+        </div>
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="Rechercher un exercice, thème, description..." aria-label="Rechercher" />
+          <select id="themeSelect" aria-label="Filtrer par thème">
+            <option value="ALL">Toutes les thématiques</option>
+          </select>
+          <button id="favToggle" type="button">★ Favoris</button>
+          <button id="fontToggle" type="button">A+ Texte</button>
+          <button id="resetBtn" type="button">Réinitialiser</button>
+        </div>
+      </div>
+      <div class="chips" id="chipsContainer"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats" id="stats"></div>
+    <div id="content"></div>
+
+    <details class="planches-box" id="planchesSection">
+      <summary>
+        <span>Planches de séances (images_salle)</span>
+        <span style="font-size:0.88rem;color:var(--muted);font-weight:600;">4 planches · Cliquer pour ouvrir/fermer</span>
+      </summary>
+      <div class="planches-grid" id="planchesGrid"></div>
+    </details>
+  </main>
+
+  <script>
+    // Génère un repère visuel SVG encodé en data URL pour le repli hors ligne
+    const svgIcon = (bg, fg, label) =>
+      "data:image/svg+xml," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+          <rect width="320" height="200" rx="14" fill="${bg}"/>
+          <line x1="36" y1="170" x2="284" y2="170" stroke="${fg}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
+          <circle cx="160" cy="64" r="14" fill="${fg}"/>
+          <path d="M160 82 L160 128 L128 164 M160 128 L192 164 M118 104 L160 96 L202 104" stroke="${fg}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="160" y="191" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="${fg}">${label}</text>
+        </svg>`
+      );
+
+    // Encode les espaces et accents pour un chargement fiable depuis le dossier local images_salle/
+    const localImg = (filename) => encodeURI(`./images_salle/${filename}`);
+
+    const PLANCHES = [
+      { label: "Planche — 8 décembre 2026", file: "planche 8 decembre.JPEG" },
+      { label: "Planche — 10 décembre 2026", file: "planche 10 decembre.JPEG" },
+      { label: "Planche — 15 décembre 2026", file: "planche 15 decembre.JPEG" },
+      { label: "Planche — 17 décembre 2026", file: "planche 17 decembre.JPEG" }
+    ];
+
+    const EXERCISES = [
+      {
+        id: 1,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Échauffement",
+        name: "Vélo ou footing léger",
+        exec: "Allure progressive et régulière pour élever la température corporelle et activer le système cardio-respiratoire avant les gammes.",
+        safety: "Rester en aisance respiratoire, sans fatigue musculaire prématurée.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "CARDIO")
+      },
+      {
+        id: 2,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Cardio / Pied",
+        name: "Corde à sauter",
+        exec: "Petits rebonds dynamiques sur l’avant-pied, coudes près du corps et poignets souples pour guider la rotation de la corde.",
+        safety: "Genoux légèrement déverrouillés, amorti silencieux sans écraser les talons.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "CORDE")
+      },
+      {
+        id: 3,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Mobilité",
+        name: "Mobilité hanches 90/90",
+        exec: "Assis au sol, jambes fléchies à 90° (une en rotation externe, une en interne). Bascules contrôlées des genoux d’un côté à l’autre en gardant le buste droit.",
+        safety: "Mouvement fluide et sans douleur articulaire ; éviter d’arrondir le bas du dos.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "HANCHES 90/90")
+      },
+      {
+        id: 4,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Mobilité",
+        name: "Fente avec rotation thoracique",
+        exec: "En fente basse, poser la main opposée au sol et ouvrir le bras opposé vers le plafond en suivant la main du regard pour mobiliser le rachis dorsal.",
+        safety: "Garder le bassin stable et la rotation concentrée sur le haut du dos.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "ROTATION")
+      },
+      {
+        id: 5,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Mobilité",
+        name: "Chevilles genou au mur",
+        exec: "Pied face au mur, avancer le genou dans l’axe du deuxième orteil pour venir toucher le mur sans décoller le talon.",
+        safety: "Talon strictement collé au sol ; éviter que le genou ne s’effondre vers l’intérieur.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "CHEVILLE")
+      },
+      {
+        id: 6,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Mobilité",
+        name: "Rotations thoraciques",
+        exec: "À quatre pattes ou allongé sur le côté, ouverture contrôlée de la cage thoracique en expirant lentement pour libérer le rachis dorsal.",
+        safety: "Ne pas forcer en cambrant les lombaires ; bassin verrouillé.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "THORAX")
+      },
+      {
+        id: 7,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Activation",
+        name: "Pont fessier",
+        exec: "Allongé sur le dos, genoux fléchis, poussée dans les talons pour élever le bassin jusqu’à l’alignement genoux-hanches-épaules.",
+        safety: "Ne pas hyper-étendre le bas du dos ; garder les côtes basses.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "PONT FESSIER")
+      },
+      {
+        id: 8,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Activation",
+        name: "Pont fessier à 1 jambe",
+        exec: "Variante unilatérale : une jambe décollée, pousser uniquement par la jambe d’appui pour lever le bassin.",
+        safety: "Empêcher le bassin de basculer latéralement durant l’élévation.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "PONT 1 JAMBE")
+      },
+      {
+        id: 9,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Activation",
+        name: "Monster walk élastique",
+        exec: "Élastique au-dessus des genoux ou aux chevilles, pas latéraux ou diagonaux en quart de squat avec tension constante.",
+        safety: "Pieds parallèles et buste stable, sans laisser les genoux rentrer.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "MONSTER WALK")
+      },
+      {
+        id: 10,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Prophylaxie",
+        name: "Short foot",
+        exec: "Pied nu au sol, raccourcir la voûte plantaire en rapprochant la base du gros orteil vers le talon sans griffer.",
+        safety: "Orteils longs et détendus au sol ; travail précis sans crampe.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "SHORT FOOT")
+      },
+      {
+        id: 11,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Prophylaxie",
+        name: "Relevés d’orteils dos au mur (tibial)",
+        exec: "Dos et fessiers plaqués contre un mur, talons avancés, lever activement l’avant-pied vers les tibias puis contrôler le retour.",
+        safety: "Jambes tendues et hanches appuyées au mur.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "TIBIAL")
+      },
+      {
+        id: 12,
+        theme: "Échauffement, cardio & mobilité",
+        tag: "Prophylaxie",
+        name: "Exo kiné & mobilité hanches",
+        exec: "Routine individualisée de prévention articulaire et de déverrouillage des hanches.",
+        safety: "Privilégier la qualité de contrôle et l’absence de gêne.",
+        img: svgIcon("#0c4a6e", "#38bdf8", "KINÉ / MOB")
+      },
+
+      {
+        id: 13,
+        theme: "Pliométrie & sauts",
+        tag: "Pliométrie",
+        name: "Pogos",
+        exec: "Rebonds verticaux rapides jambes quasi tendues avec temps de contact au sol très court et dorsiflexion active.",
+        safety: "Ne jamais laisser le talon s’effondrer au sol ; posture haute et gainée.",
+        img: svgIcon("#78350f", "#fbbf24", "POGOS")
+      },
+      {
+        id: 14,
+        theme: "Pliométrie & sauts",
+        tag: "Pliométrie",
+        name: "Box jump (simple ou lesté)",
+        exec: "Extension explosive triple articulation ; amorti souple sur la box, pieds à plat et buste équilibré.",
+        safety: "Descendre de la box en marchant (pas de saut arrière) pour préserver les tendons.",
+        img: localImg("squat et jump box lesté.jpg"),
+        fallback: svgIcon("#78350f", "#fbbf24", "BOX JUMP")
+      },
+      {
+        id: 15,
+        theme: "Pliométrie & sauts",
+        tag: "Pliométrie réactive",
+        name: "Hurdle hops",
+        exec: "Enchaînement de sauts pieds joints par-dessus des haies avec rebond immédiat et tirage actif des genoux.",
+        safety: "Réserver aux jambes fraîches ; interrompre si le temps de contact s’allonge.",
+        img: svgIcon("#78350f", "#fbbf24", "HURDLE HOPS")
+      },
+      {
+        id: 16,
+        theme: "Pliométrie & sauts",
+        tag: "Pliométrie réactive",
+        name: "Sauts réactifs",
+        exec: "Rebond explosif immédiat après un contact bref au sol, bassin haut et posture droite.",
+        safety: "Amortir dans l’axe des pieds sans valgus du genou.",
+        img: svgIcon("#78350f", "#fbbf24", "SAUTS RÉACTIFS")
+      },
+
+      {
+        id: 17,
+        theme: "Membres inférieurs",
+        tag: "Force / Vitesse",
+        name: "Squat (complet, demi, quart)",
+        exec: "Barre haute sur les trapèzes, descente contrôlée puis remontée avec intention de vitesse maximale.",
+        safety: "Dos neutre, talons ancrés au sol, genoux dans l’axe des pointes de pieds.",
+        img: localImg("squat barre animé.GIF"),
+        fallback: svgIcon("#064e3b", "#34d399", "SQUAT")
+      },
+      {
+        id: 18,
+        theme: "Membres inférieurs",
+        tag: "Force",
+        name: "Zercher squat",
+        exec: "Barre calée dans le creux des coudes, buste très vertical et gainage fort sur toute l’amplitude.",
+        safety: "Éviter d’enrouler le haut du dos ; pousser activement les coudes vers le haut.",
+        img: svgIcon("#064e3b", "#34d399", "ZERCHER")
+      },
+      {
+        id: 19,
+        theme: "Membres inférieurs",
+        tag: "Force explosive",
+        name: "Pin squat",
+        exec: "Départ arrêté sur les sécurités du rack, tension maximale puis poussée explosive vers le haut.",
+        safety: "Régler les sécurités à la bonne hauteur et conserver le gainage avant le départ.",
+        img: svgIcon("#064e3b", "#34d399", "PIN SQUAT")
+      },
+      {
+        id: 20,
+        theme: "Membres inférieurs",
+        tag: "Isométrie",
+        name: "Squat iso (isométrie quart de squat)",
+        exec: "Maintien statique rigide en quart de squat avec tension des quadriceps et du tronc.",
+        safety: "Dos parfaitement aligné, respiration contrôlée selon la consigne.",
+        img: localImg("isométrie quart de squat.jpg"),
+        fallback: svgIcon("#064e3b", "#34d399", "ISO SQUAT")
+      },
+      {
+        id: 21,
+        theme: "Membres inférieurs",
+        tag: "Unilatéral",
+        name: "Fentes unilatérales (fente bulgare dynamique)",
+        exec: "Pied arrière surélevé, descente contrôlée puis poussée explosive sur la jambe avant.",
+        safety: "Genou avant stable dans l’axe du pied ; buste gainé sans basculer.",
+        img: localImg("fente bulgare dynamique.jpg"),
+        fallback: svgIcon("#064e3b", "#34d399", "FENTES BULGARES")
+      },
+      {
+        id: 22,
+        theme: "Membres inférieurs",
+        tag: "Mobilité & Force",
+        name: "Avancé du genou",
+        exec: "En fente, avancer volontairement le genou avant au-delà des orteils avec contrôle.",
+        safety: "Amplitude progressive et sans douleur aiguë ; contrôler le retour.",
+        img: localImg("avancé du genou.jpg"),
+        fallback: svgIcon("#064e3b", "#34d399", "AVANCÉ GENOU")
+      },
+      {
+        id: 23,
+        theme: "Membres inférieurs",
+        tag: "Chaîne postérieure",
+        name: "Hip thrust (2 jambes / 1 jambe)",
+        exec: "Épaules ancrées au banc, seules les hanches effectuent la charnière ; montée explosive et pause courte en haut.",
+        safety: "Épaules collées au banc, menton rentré, éviter l’hyper-lordose lombaire.",
+        img: localImg("hip thrust.jpg"),
+        fallback: svgIcon("#064e3b", "#34d399", "HIP THRUST")
+      },
+      {
+        id: 24,
+        theme: "Membres inférieurs",
+        tag: "Excentrique ischios",
+        name: "Nordic curl",
+        exec: "Freiner la descente du corps vers l’avant grâce aux ischio-jambiers en gardant l’alignement genoux-hanches-épaules.",
+        safety: "Ne pas casser aux hanches ; amortir la fin de descente avec les mains.",
+        img: localImg("nordic curl.jpg"),
+        fallback: svgIcon("#064e3b", "#34d399", "NORDIC")
+      },
+      {
+        id: 25,
+        theme: "Membres inférieurs",
+        tag: "Prophylaxie",
+        name: "Isométrie ischios genou à 30°",
+        exec: "Talons sur support, genoux à 30°, maintien isométrique des ischio-jambiers bassin légèrement décollé.",
+        safety: "Bassin stable et dos neutre ; doser la poussée pour éviter les crampes.",
+        img: svgIcon("#064e3b", "#34d399", "ISO ISCHIOS")
+      },
+      {
+        id: 26,
+        theme: "Membres inférieurs",
+        tag: "Chaîne postérieure",
+        name: "Ischios au banc",
+        exec: "Flexion/élévation contrôlée des talons sur le banc pour cibler la chaîne postérieure.",
+        safety: "Maintenir l’alignement du tronc sans cambrer le bas du dos.",
+        img: svgIcon("#064e3b", "#34d399", "ISCHIOS BANC")
+      },
+      {
+        id: 27,
+        theme: "Membres inférieurs",
+        tag: "Prophylaxie",
+        name: "Montées sur pointes excentriques",
+        exec: "Montée sur pointes puis descente lente sous le niveau de la marche pour renforcer le tendon d’Achille.",
+        safety: "Contrôle continu sans rebond en bas de l’amplitude.",
+        img: svgIcon("#064e3b", "#34d399", "EXCENTRIQUE")
+      },
+      {
+        id: 28,
+        theme: "Membres inférieurs",
+        tag: "Renforcement",
+        name: "Renfo / extension mollet",
+        exec: "Amplitude complète sur marche ou step avec contrôle de la cheville.",
+        safety: "Cheville alignée sans basculer sur le bord externe du pied.",
+        img: localImg("mollet debout.jpg"),
+        fallback: svgIcon("#064e3b", "#34d399", "MOLLETS")
+      },
+      {
+        id: 29,
+        theme: "Membres inférieurs",
+        tag: "Unilatéral",
+        name: "Montées sur pointes 1 jambe",
+        exec: "Variante unilatérale en équilibre sur une jambe, montée franche sur le gros orteil.",
+        safety: "Éviter la pronation excessive et garder le genou stable.",
+        img: svgIcon("#064e3b", "#34d399", "MOLLETS 1J")
+      },
+
+      {
+        id: 30,
+        theme: "Haltérophilie & barre",
+        tag: "Puissance",
+        name: "Épaulé (hang power clean)",
+        exec: "Départ au-dessus des genoux, extension explosive et réception rapide aux épaules en demi-flexion.",
+        safety: "Barre proche des cuisses ; privilégier la vitesse sous la barre.",
+        img: localImg("hang power clean.jpg"),
+        fallback: svgIcon("#4c1d95", "#c084fc", "HANG CLEAN")
+      },
+      {
+        id: 31,
+        theme: "Haltérophilie & barre",
+        tag: "Puissance",
+        name: "Jump shrug",
+        exec: "Saut vertical explosif couplé à un haussement d’épaules puissant sans réception aux épaules.",
+        safety: "Dos plat au départ et amorti souple à la réception.",
+        img: svgIcon("#4c1d95", "#c084fc", "JUMP SHRUG")
+      },
+      {
+        id: 32,
+        theme: "Haltérophilie & barre",
+        tag: "Saut chargé",
+        name: "Jump trap bar",
+        exec: "Poussée explosive dans le sol à l’intérieur de la trap bar, bras tendus, amorti souple.",
+        safety: "Dos neutre, poitrine haute et récupération complète si la vitesse chute.",
+        img: localImg("jump trap bar.jpg"),
+        fallback: svgIcon("#4c1d95", "#c084fc", "JUMP TRAP BAR")
+      },
+      {
+        id: 33,
+        theme: "Haltérophilie & barre",
+        tag: "Puissance",
+        name: "Push press",
+        exec: "Léger dip rapide puis extension explosive des jambes pour propulser la barre au-dessus de la tête.",
+        safety: "Gainage abdominal strict pour ne pas cambrer en verrouillant en haut.",
+        img: svgIcon("#4c1d95", "#c084fc", "PUSH PRESS")
+      },
+      {
+        id: 34,
+        theme: "Haltérophilie & barre",
+        tag: "Charnière de hanche",
+        name: "Good morning",
+        exec: "Charnière de hanche barre sur les trapèzes, inclinaison contrôlée puis remontée par fessiers/ischios.",
+        safety: "Dos parfaitement plat durant toute la trajectoire, jamais d’arrondi lombaire.",
+        img: localImg("good morning.jpg"),
+        fallback: svgIcon("#4c1d95", "#c084fc", "GOOD MORNING")
+      },
+
+      {
+        id: 35,
+        theme: "Haut du corps",
+        tag: "Poussée horizontale",
+        name: "Développé couché (DC)",
+        exec: "Omoplates fixées, descente contrôlée vers la poitrine puis poussée explosive.",
+        safety: "Pieds ancrés au sol, trajectoire stable, pas de rebond sur le sternum.",
+        img: localImg("développé couché barre.jpg"),
+        fallback: svgIcon("#7f1d1d", "#f87171", "DÉV. COUCHÉ")
+      },
+      {
+        id: 36,
+        theme: "Haut du corps",
+        tag: "Poussée horizontale",
+        name: "Développé couché haltères",
+        exec: "Amplitude complète avec haltères, contrôle en bas et poussée symétrique.",
+        safety: "Poignets neutres et coudes légèrement rentrés par rapport aux épaules.",
+        img: svgIcon("#7f1d1d", "#f87171", "DC HALTÈRES")
+      },
+      {
+        id: 37,
+        theme: "Haut du corps",
+        tag: "Puissance",
+        name: "Pompes claquées",
+        exec: "Répulsion explosive au poids du corps avec décollage des mains, claquement et amorti souple.",
+        safety: "Gainage tête-talons intact, éviter de creuser le bas du dos à la réception.",
+        img: svgIcon("#7f1d1d", "#f87171", "POMPES CLAQUÉES")
+      },
+      {
+        id: 38,
+        theme: "Haut du corps",
+        tag: "Tirage horizontal",
+        name: "Tirage horizontal (tirage planche)",
+        exec: "Poitrine contre le banc, tirer la barre vers le bas de la poitrine en serrant les omoplates.",
+        safety: "Torse plaqué au banc pour éliminer toute triche lombaire.",
+        img: localImg("tirage planche.jpg"),
+        fallback: svgIcon("#7f1d1d", "#f87171", "TIRAGE PLANCHE")
+      },
+      {
+        id: 39,
+        theme: "Haut du corps",
+        tag: "Tirage vertical",
+        name: "Traction vertical / Traction lestée",
+        exec: "Tirage complet : une traction est validée dès que le menton passe au-dessus de la barre.",
+        safety: "Descente contrôlée sans à-coups sur les épaules ; buste gainé.",
+        img: localImg("traction lestée animé.GIF"),
+        fallback: localImg("traction lestée.jpg"),
+        svgFallback: svgIcon("#7f1d1d", "#f87171", "TRACTION")
+      },
+      {
+        id: 40,
+        theme: "Haut du corps",
+        tag: "Tirage unilatéral",
+        name: "Rowing",
+        exec: "Dos horizontal fixe, tirer le coude vers la hanche en contrôlant l’étirement.",
+        safety: "Éviter la rotation excessive du buste à la montée.",
+        img: localImg("rowing unilatéral haltère.jpg"),
+        fallback: svgIcon("#7f1d1d", "#f87171", "ROWING")
+      },
+      {
+        id: 41,
+        theme: "Haut du corps",
+        tag: "Tirage horizontal",
+        name: "Rowing poitrine appuyée",
+        exec: "Buste posé sur un banc incliné, tirer les haltères en fixant les omoplates.",
+        safety: "Nuque neutre dans le prolongement du dos.",
+        img: svgIcon("#7f1d1d", "#f87171", "ROWING BANC")
+      },
+      {
+        id: 42,
+        theme: "Haut du corps",
+        tag: "Coiffe & haut du dos",
+        name: "Face pull",
+        exec: "Tirage vers le visage coudes hauts et larges avec rotation externe des épaules.",
+        safety: "Mouvement contrôlé sans cambrer le bas du dos pour compenser.",
+        img: localImg("face pull.jpg"),
+        fallback: svgIcon("#7f1d1d", "#f87171", "FACE PULL")
+      },
+      {
+        id: 43,
+        theme: "Haut du corps",
+        tag: "Prophylaxie",
+        name: "Rotateurs d’épaule",
+        exec: "Rotations externes ou internes lentes et maîtrisées, coude collé au flanc à 90°.",
+        safety: "Épaule basse et éloignée de l’oreille ; aucun élan du tronc.",
+        img: svgIcon("#7f1d1d", "#f87171", "ROTATEURS")
+      },
+      {
+        id: 44,
+        theme: "Haut du corps",
+        tag: "Puissance",
+        name: "Lancers de médecine-ball",
+        exec: "Projection à vitesse maximale en engageant jambes, tronc et bras.",
+        safety: "Dégager la zone de réception avant chaque lancer.",
+        img: localImg("lancer medecine ball.jpg"),
+        fallback: svgIcon("#7f1d1d", "#f87171", "MÉDECINE-BALL")
+      },
+
+      {
+        id: 45,
+        theme: "Lombaires & core",
+        tag: "Gainage",
+        name: "Gainage du tronc / Abdos et planches",
+        exec: "Alignement tête-épaules-bassin-talons sur avant-bras et pointes de pieds.",
+        safety: "Ne jamais laisser le bassin s’affaisser vers le sol.",
+        img: localImg("gainage ventral.jpg"),
+        fallback: svgIcon("#312e81", "#818cf8", "GAINAGE")
+      },
+      {
+        id: 46,
+        theme: "Lombaires & core",
+        tag: "Gainage latéral",
+        name: "Planche latérale",
+        exec: "Bassin haut aligné de la tête aux chevilles en appui sur un avant-bras.",
+        safety: "Coude sous l’épaule et épaules alignées sans rotation du buste.",
+        img: svgIcon("#312e81", "#818cf8", "PLANCHE LAT.")
+      },
+      {
+        id: 47,
+        theme: "Lombaires & core",
+        tag: "Contrôle lombaire",
+        name: "Dead bug",
+        exec: "Extension alternée bras/jambe opposés en expirant puis retour contrôlé.",
+        safety: "Bas du dos plaqué au sol pendant toute l’extension.",
+        img: svgIcon("#312e81", "#818cf8", "DEAD BUG")
+      },
+      {
+        id: 48,
+        theme: "Lombaires & core",
+        tag: "Anti-rotation",
+        name: "Pallof press",
+        exec: "Tendre les bras devant la poitrine face à une résistance en résistant à la rotation.",
+        safety: "Bassin et épaules strictement de face, genoux légèrement fléchis.",
+        img: svgIcon("#312e81", "#818cf8", "PALLOF PRESS")
+      },
+      {
+        id: 49,
+        theme: "Lombaires & core",
+        tag: "Adducteurs & core",
+        name: "Copenhague",
+        exec: "Planche latérale avec jambe supérieure sur banc pour adducteurs et core.",
+        safety: "Adapter le bras de levier (genou ou cheville) selon la fraîcheur.",
+        img: svgIcon("#312e81", "#818cf8", "COPENHAGUE")
+      },
+      {
+        id: 50,
+        theme: "Lombaires & core",
+        tag: "Chaîne postérieure",
+        name: "Extension lombaire / Renfo lombaires",
+        exec: "Élévation contrôlée des jambes et du buste par contraction des fessiers et lombaires.",
+        safety: "Ne pas hyper-cambrer en haut ; s’arrêter à l’alignement neutre.",
+        img: localImg("reverse hyper extension.jpg"),
+        fallback: svgIcon("#312e81", "#818cf8", "EXT. LOMBAIRE")
+      },
+      {
+        id: 51,
+        theme: "Lombaires & core",
+        tag: "Anti-rotation",
+        name: "Rotation abs élastique",
+        exec: "Rotation contrôlée du tronc contre la résistance d’un élastique, hanches stables.",
+        safety: "Mouvement guidé par le tronc sans à-coups lombaires.",
+        img: svgIcon("#312e81", "#818cf8", "ROTATION ABS")
+      }
+    ];
+
+    const THEMES = [
+      "Échauffement, cardio & mobilité",
+      "Pliométrie & sauts",
+      "Membres inférieurs",
+      "Haltérophilie & barre",
+      "Haut du corps",
+      "Lombaires & core"
+    ];
+
+    const STORAGE_KEY = "salle_favs_v1";
+
+    let favIds = [];
+    try {
+      favIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch (e) {
+      favIds = [];
+    }
+
+    let state = {
+      query: "",
+      theme: "ALL",
+      onlyFavs: false,
+      largeText: false,
+      favs: new Set(favIds)
+    };
+
+    const searchInput = document.getElementById("searchInput");
+    const themeSelect = document.getElementById("themeSelect");
+    const chipsContainer = document.getElementById("chipsContainer");
+    const contentEl = document.getElementById("content");
+    const statsEl = document.getElementById("stats");
+    const favToggle = document.getElementById("favToggle");
+    const fontToggle = document.getElementById("fontToggle");
+    const resetBtn = document.getElementById("resetBtn");
+    const planchesGrid = document.getElementById("planchesGrid");
+
+    function handleImgError(imgEl) {
+      const stage = Number(imgEl.dataset.fallbackStage || "0");
+      if (stage === 0 && imgEl.dataset.fallback1) {
+        imgEl.dataset.fallbackStage = "1";
+        imgEl.src = imgEl.dataset.fallback1;
+        return;
+      }
+      if (stage <= 1 && imgEl.dataset.fallback2) {
+        imgEl.dataset.fallbackStage = "2";
+        imgEl.src = imgEl.dataset.fallback2;
+        return;
+      }
+      imgEl.onerror = null;
+    }
+
+    function saveFavs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.favs)));
+      } catch (e) {
+        // Ignore si le stockage local est indisponible
+      }
+    }
+
+    function initThemeControls() {
+      for (const theme of THEMES) {
+        const opt = document.createElement("option");
+        opt.value = theme;
+        opt.textContent = theme;
+        themeSelect.appendChild(opt);
+      }
+
+      const allChip = document.createElement("button");
+      allChip.type = "button";
+      allChip.className = "chip active";
+      allChip.dataset.theme = "ALL";
+      allChip.textContent = "Tout";
+      chipsContainer.appendChild(allChip);
+
+      for (const theme of THEMES) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip";
+        chip.dataset.theme = theme;
+        chip.textContent = theme;
+        chipsContainer.appendChild(chip);
+      }
+    }
+
+    function syncThemeUI() {
+      themeSelect.value = state.theme;
+      chipsContainer.querySelectorAll(".chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset.theme === state.theme);
+      });
+    }
+
+    function renderPlanches() {
+      planchesGrid.innerHTML = PLANCHES.map(p => `
+        <figure class="planche-card">
+          <img src="${localImg(p.file)}" alt="${p.label}" loading="lazy" />
+          <figcaption>${p.label}</figcaption>
+        </figure>
+      `).join("");
+    }
+
+    function render() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = EXERCISES.filter(ex => {
+        if (state.onlyFavs && !state.favs.has(ex.id)) return false;
+        if (state.theme !== "ALL" && ex.theme !== state.theme) return false;
+        if (!q) return true;
+        return (
+          ex.name.toLowerCase().includes(q) ||
+          ex.tag.toLowerCase().includes(q) ||
+          ex.exec.toLowerCase().includes(q) ||
+          ex.safety.toLowerCase().includes(q) ||
+          ex.theme.toLowerCase().includes(q)
+        );
+      });
+
+      statsEl.textContent = `${filtered.length} exercice(s) affiché(s) sur ${EXERCISES.length} · ${state.favs.size} favori(s)`;
+
+      if (!filtered.length) {
+        contentEl.innerHTML = `<div class="empty">Aucun exercice ne correspond à vos critères de recherche.</div>`;
+        return;
+      }
+
+      const grouped = new Map();
+      for (const theme of THEMES) {
+        grouped.set(theme, []);
+      }
+      for (const ex of filtered) {
+        if (!grouped.has(ex.theme)) grouped.set(ex.theme, []);
+        grouped.get(ex.theme).push(ex);
+      }
+
+      let html = "";
+      let themeIdx = 0;
+      for (const [theme, items] of grouped.entries()) {
+        if (!items.length) continue;
+        themeIdx += 1;
+        const sectionId = `theme-${themeIdx}`;
+        html += `<section class="theme-section" id="${sectionId}"><h2 class="theme-title">${theme} (${items.length})</h2>`;
+        for (const ex of items) {
+          const isFav = state.favs.has(ex.id);
+          const f1 = ex.fallback ? `data-fallback1="${ex.fallback}"` : "";
+          const f2 = ex.svgFallback ? `data-fallback2="${ex.svgFallback}"` : "";
+          html += `
+            <article class="card">
+              <div class="card-left">
+                <h3>
+                  <button class="fav-btn" type="button" data-id="${ex.id}" title="Ajouter aux favoris">${isFav ? "★" : "☆"}</button>
+                  <span>${ex.name}</span>
+                  <span class="ex-tag">${ex.tag}</span>
+                </h3>
+                <p><strong>Exécution :</strong> ${ex.exec}</p>
+                <p class="ex-safety"><strong>Sécurité :</strong> ${ex.safety}</p>
+                <div class="card-links">
+                  <a href="#top">↑ Sommaire</a>
+                  <span>·</span>
+                  <a href="#${sectionId}">↑ Catégorie</a>
+                  <span>·</span>
+                  <button class="link-btn" type="button" data-filter-theme="${theme}">Filtrer ${theme}</button>
+                </div>
+              </div>
+              <div class="card-right">
+                <img
+                  src="${ex.img}"
+                  ${f1}
+                  ${f2}
+                  onerror="handleImgError(this)"
+                  alt="Illustration : ${ex.name}"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+          `;
+        }
+        html += `</section>`;
+      }
+      contentEl.innerHTML = html;
+    }
+
+    searchInput.addEventListener("input", e => {
+      state.query = e.target.value;
+      render();
+    });
+
+    themeSelect.addEventListener("change", e => {
+      state.theme = e.target.value;
+      syncThemeUI();
+      render();
+    });
+
+    chipsContainer.addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      state.theme = btn.dataset.theme;
+      syncThemeUI();
+      render();
+    });
+
+    favToggle.addEventListener("click", () => {
+      state.onlyFavs = !state.onlyFavs;
+      favToggle.classList.toggle("active", state.onlyFavs);
+      render();
+    });
+
+    fontToggle.addEventListener("click", () => {
+      state.largeText = !state.largeText;
+      document.body.classList.toggle("large-text", state.largeText);
+      fontToggle.classList.toggle("active", state.largeText);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      state.query = "";
+      state.theme = "ALL";
+      state.onlyFavs = false;
+      searchInput.value = "";
+      favToggle.classList.remove("active");
+      syncThemeUI();
+      render();
+    });
+
+    contentEl.addEventListener("click", e => {
+      const filterBtn = e.target.closest("[data-filter-theme]");
+      if (filterBtn) {
+        state.theme = filterBtn.dataset.filterTheme;
+        syncThemeUI();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const btn = e.target.closest(".fav-btn");
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      if (state.favs.has(id)) {
+        state.favs.delete(id);
+      } else {
+        state.favs.add(id);
+      }
+      saveFavs();
+      render();
+    });
+
+    initThemeControls();
+    renderPlanches();
+    render();
+  </script>
+</body>
+</html>
